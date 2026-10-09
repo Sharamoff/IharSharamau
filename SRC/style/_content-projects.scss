@@ -1,14 +1,28 @@
 #container-projects .content {
   position: relative;
-  display: block;
   z-index: $z-index-content;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1.5fr 1.5fr 1fr 1fr 1fr 0.5fr;
+  gap: 0;
+  grid-template-areas:
+    "project__q35--3danimations"
+    "project__gvinico--site"
+    "project__gutewetter--site"
+    "project__gutewetter--mobapp"
+    "project__mechanization--site"
+    "project__alpenclub--layout"
+    "project__manteraresidence--layout"
+    "project__mechanization--mobapp"
+    "projectadd";
 
   @media (width >= $size-sm) {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: repeat(5, 1fr) 0.5fr;
+    grid-template-rows: 1.5fr 1.5fr 1fr 1fr 1fr 0.5fr;
     gap: 0;
-    height: 100vh;
+    height: 100svh;
     overflow: hidden;
     grid-auto-flow: row;
     grid-template-areas:
@@ -33,9 +47,9 @@
   align-items: center;
   text-decoration: none;
   color: $color-main;
-  padding: 20px;
+  padding: 5px 20px;
   transition: 1s;
-  min-height: 100px;
+  min-height: 80px;
 
   @media (width >= $size-md) {
     min-height: auto;
@@ -48,9 +62,9 @@
 
   img {
     width: 100%;
-    max-width: 250px;
+    max-width: 180px;
     height: auto;
-    max-height: 100px;
+    max-height: 70px;
     transition: 1s;
 
     @media (width >= $size-md) {
@@ -59,7 +73,8 @@
     }
 
     @media (height <= $size-md) {
-      max-height: 80px;
+      max-width: 180px;
+      max-height: 70px;
     }
 
   }
@@ -71,6 +86,7 @@
       animation-fill-mode: both;
       backface-visibility: visible;
       animation-name: headShake;
+      opacity: 1 !important;
     }
 
     .pr-title {
@@ -88,17 +104,23 @@
 
   .project {
     flex: 1 1 auto;
-    min-height: 80px !important;
+    min-height: 50px;
 
     @media (height <= $size-md) {
-      min-height: 60px !important;
+      min-height: 50px;
     }
 
     img {
-      max-width: 50px !important;
+      max-width: 30px;
+      max-height: 36px;
 
       @media (width >= $size-md) {
-        max-width: 60px !important;
+        max-width: 50px;
+        max-height: 50px;
+      }
+
+      @media (height <= $size-md) {
+        max-height: 36px;
       }
 
     }
@@ -124,13 +146,9 @@
   img {
     width: auto;
     max-width: none;
-    height: 100%;
-    max-height: 140px;
+    min-height: 100%;
     object-fit: cover;
-
-    @media (width <= $size-sm) {
-      min-height: 140px;
-    }
+    opacity: 0.5;
 
     @media (width >= $size-md) {
       max-width: none;
@@ -151,6 +169,10 @@
   grid-area: project__gvinico--site;
   background: #AE194A url("../img/lbk-gvinico.png") 50% 50%;
   background-size: cover;
+
+  @media (height <= $size-md) {
+    min-height: 120px;
+  }
 
   .pr-title {
     opacity: 0.6;
@@ -256,21 +278,23 @@
 .pr-title {
   position: absolute;
   z-index: $z-index-main;
-  left: 10px;
-  bottom: 6px;
-  font-size: 16px;
+  left: 4px;
+  bottom: 1px;
+  font-size: 11px;
+  font-weight: 400;
   color: $color-main;
   opacity: 0.4;
   text-transform: uppercase;
+  letter-spacing: normal;
   white-space: nowrap;
   transition: 1s;
 
   @media (width >= $size-md) {
-    font-size: 18px;
+    font-size: 13px;
   }
 
   @media (height <= $size-md) {
-    font-size: 16px;
+    font-size: 11px;
   }
 
 }

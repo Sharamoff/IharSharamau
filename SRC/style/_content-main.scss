@@ -7,7 +7,7 @@
 }
 
 .main__top {
-  margin-top: 20vh;
+  margin-top: 20dvh;
   padding-left: 25px;
   padding-right: 25px;
   z-index: $z-index-main;
@@ -34,7 +34,7 @@
   }
 
   @media (width <= $size-md) and (height <= $size-sm) {
-    margin-top: 45vh;
+    margin-top: 45dvh;
     max-width: 200px;
   }
 
@@ -45,7 +45,7 @@
 }
 
 .main__btm {
-  margin-bottom: 10vh;
+  margin-bottom: 10dvh;
   padding-left: 25px;
   padding-right: 25px;
   z-index: $z-index-main;
