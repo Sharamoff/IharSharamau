@@ -103,7 +103,7 @@
   flex-wrap: nowrap;
 
   .project {
-    flex: 1 1 auto;
+    flex: 1 1 25%;
     min-height: 50px;
 
     @media (height <= $size-md) {
