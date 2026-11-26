@@ -4,7 +4,7 @@
   min-height: 100svh;
   display: grid;
   grid-template-columns: 1fr;
-  grid-template-rows: 1.5fr 1.5fr 1fr 1fr 1fr 0.5fr;
+  //grid-template-rows: 1.5fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 0.5fr;
   gap: 0;
   grid-template-areas:
     "project__mobilographia--site"
@@ -139,10 +139,7 @@
   justify-content: flex-end;
   padding: 0;
   overflow: hidden;
-
-  @media (height <= $size-md) {
-    min-height: 120px;
-  }
+  min-height: 120px;
 
   img {
     max-width: 220px;
@@ -173,10 +170,7 @@
   align-content: center;
   padding: 0;
   overflow: hidden;
-
-  @media (height <= $size-md) {
-    min-height: 120px;
-  }
+  min-height: 120px;
 
   img {
     opacity: 0.5;
@@ -188,10 +182,7 @@
   grid-area: project__gvinico--site;
   background: #AE194A url("../img/lbk-gvinico.webp") 50% 50%;
   background-size: cover;
-
-  @media (height <= $size-md) {
-    min-height: 120px;
-  }
+  min-height: 120px;
 
   .pr-title {
     opacity: 0.6;
