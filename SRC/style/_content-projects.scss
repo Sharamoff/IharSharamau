@@ -7,6 +7,7 @@
   grid-template-rows: 1.5fr 1.5fr 1fr 1fr 1fr 0.5fr;
   gap: 0;
   grid-template-areas:
+    "project__mobilographia--site"
     "project__q35--3danimations"
     "project__gvinico--site"
     "project__gutewetter--site"
@@ -26,8 +27,8 @@
     overflow: hidden;
     grid-auto-flow: row;
     grid-template-areas:
-    "project__q35--3danimations project__q35--3danimations"
-    "project__gvinico--site project__gvinico--site"
+    "project__mobilographia--site project__mobilographia--site"
+    "project__q35--3danimations project__gvinico--site"
     "project__gutewetter--site  project__gutewetter--mobapp"
     "project__mechanization--site project__alpenclub--layout"
     "project__manteraresidence--layout project__mechanization--mobapp"
@@ -131,9 +132,9 @@
 
 
 
-#project__q35--3danimations {
-  grid-area: project__q35--3danimations;
-  background: #BBBBBB url("../img/lbk-q35.png") left 50%;
+#project__mobilographia--site {
+  grid-area: project__mobilographia--site;
+  background: #BBBBBB url("../img/lbk-mg.webp") left 50%;
   background-size: cover;
   justify-content: flex-end;
   padding: 0;
@@ -144,30 +145,48 @@
   }
 
   img {
-    width: auto;
-    max-width: none;
-    min-height: 100%;
-    object-fit: cover;
-    opacity: 0.5;
+    max-width: 220px;
+    max-height: none;
 
     @media (width >= $size-md) {
-      max-width: none;
-      min-height: auto;
-      max-height: none;
+      max-width: 320px;
+    }
+
+    @media (height <= $size-md) {
+      max-width: 220px;
     }
 
   }
 
   .pr-title {
     color: #000000;
-    opacity: 0.66;
+    opacity: 0.5;
+  }
+
+}
+
+#project__q35--3danimations {
+  grid-area: project__q35--3danimations;
+  background: #515151 url("../img/lbk-q35.webp") left 50%;
+  background-size: cover;
+  justify-content: center;
+  align-content: center;
+  padding: 0;
+  overflow: hidden;
+
+  @media (height <= $size-md) {
+    min-height: 120px;
+  }
+
+  img {
+    opacity: 0.5;
   }
 
 }
 
 #project__gvinico--site {
   grid-area: project__gvinico--site;
-  background: #AE194A url("../img/lbk-gvinico.png") 50% 50%;
+  background: #AE194A url("../img/lbk-gvinico.webp") 50% 50%;
   background-size: cover;
 
   @media (height <= $size-md) {
@@ -199,7 +218,7 @@
 
 #project__cryptosimple--logo {
   grid-area: project__cryptosimple--logo;
-  background: #932057 url("../img/lbk-cryptosimple.png") 50% 50%;
+  background: #932057 url("../img/lbk-cryptosimple.webp") 50% 50%;
   background-size: cover;
 }
 
