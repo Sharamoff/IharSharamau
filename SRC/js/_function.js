@@ -104,11 +104,11 @@ Stars.init();
 
 function addGlassRefraction(glass) {
   const filterId = 'glass-cursor-refraction';
-  const refraction = `url("#${filterId}") blur(0.6px) saturate(1.35) brightness(1.14)`;
+  const refraction = `url("#${filterId}") blur(1.5px) saturate(1.35) brightness(1.14)`;
   if (!CSS.supports('backdrop-filter', refraction)) return;
 
   const map = document.createElement('canvas');
-  const resolution = 128;
+  const resolution = 256;
   map.width = map.height = resolution;
   const context = map.getContext('2d');
   if (!context) return;
@@ -140,9 +140,9 @@ function addGlassRefraction(glass) {
       primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
       <feImage href="${map.toDataURL()}" x="0" y="0" width="1" height="1"
         preserveAspectRatio="none" result="displacement" />
-      <feDisplacementMap in="SourceGraphic" in2="displacement" scale="0.5"
+      <feDisplacementMap in="SourceGraphic" in2="displacement" scale="0.6"
         xChannelSelector="R" yChannelSelector="G" result="refracted" />
-      <feComposite in="refracted" in2="SourceGraphic" operator="arithmetic" k2="0.8" k3="0.2" />
+      <feComposite in="refracted" in2="SourceGraphic" operator="arithmetic" k2="0.85" k3="0.15" />
     </filter>
   `;
   document.body.appendChild(svg);
