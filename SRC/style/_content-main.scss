@@ -67,6 +67,18 @@
 
 
 
+#root-main #id_iharsharamau,
+#root-main #id_speciality,
+#root-main #id_btm-block20,
+#root-main #id_btm-block200 {
+  cursor: default;
+}
+
+#root-main #id_btm-block20,
+#root-main #id_btm-block200 {
+  user-select: none;
+}
+
 #id_iharsharamau {
   width: 100%;
   max-width: 500px;

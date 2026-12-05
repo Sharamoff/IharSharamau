@@ -23,17 +23,7 @@ var Stars = {
                 '#0A95DC'
               ],
 
-  mouseDistance: 30,
-  radius: .5,
-  maxRadius: 1.2,
-
-  //  MOUSE
-  mouse: {
-    x: undefined,
-    y: undefined,
-    down: false,
-    move: false
-  },
+  radius: .65,
 
   //  INIT
   init: function () {
@@ -44,7 +34,6 @@ var Stars = {
     this.canvas.style.display = 'block';
     this.context = this.canvas.getContext('2d');
 
-    window.addEventListener('mousemove', this.mouseMove);
     window.addEventListener('resize', this.resize);
 
     this.prepare();
@@ -58,7 +47,6 @@ var Stars = {
     this.dx = dx;
     this.dy = dy;
     this.radius = radius;
-    this.minRadius = this.radius;
 
     this.draw = function () {
       Stars.context.beginPath();
@@ -73,13 +61,6 @@ var Stars = {
 
       this.x += this.dx;
       this.y += this.dy;
-
-      //  INTERACTIVITY
-      if (Stars.mouse.x - this.x < Stars.mouseDistance && Stars.mouse.x - this.x > -Stars.mouseDistance && Stars.mouse.y - this.y < Stars.mouseDistance && Stars.mouse.y - this.y > -Stars.mouseDistance) {
-        if (this.radius < Stars.maxRadius) this.radius += 1;
-      } else if (this.radius > this.minRadius) {
-        this.radius -= 1;
-      }
 
       this.draw();
     };
@@ -112,12 +93,6 @@ var Stars = {
     }
   },
 
-  //  MOUSE MOVE
-  mouseMove: function (event) {
-    Stars.mouse.x = event.x;
-    Stars.mouse.y = event.y;
-  },
-
   //  RESIZE
   resize: function () {
     Stars.canvas.width = document.getElementById('container-main').offsetWidth;
@@ -127,6 +102,85 @@ var Stars = {
 
 Stars.init();
 
+function addGlassRefraction(glass) {
+  const filterId = 'glass-cursor-refraction';
+  const refraction = `url("#${filterId}") blur(0.6px) saturate(1.35) brightness(1.14)`;
+  if (!CSS.supports('backdrop-filter', refraction)) return;
+
+  const map = document.createElement('canvas');
+  const resolution = 128;
+  map.width = map.height = resolution;
+  const context = map.getContext('2d');
+  if (!context) return;
+
+  const image = context.createImageData(resolution, resolution);
+  const radius = resolution / 2;
+  for (let y = 0; y < resolution; y++) {
+    for (let x = 0; x < resolution; x++) {
+      const dx = (x + 0.5 - radius) / radius;
+      const dy = (y + 0.5 - radius) / radius;
+      const distance = Math.min(Math.hypot(dx, dy), 1);
+      // Sample toward the center to magnify the background, bending it more at the rim.
+      const strength = 0.22 + 0.12 * distance ** 4;
+      const pixel = (y * resolution + x) * 4;
+      image.data[pixel] = 255 * (0.5 - dx * strength);
+      image.data[pixel + 1] = 255 * (0.5 - dy * strength);
+      image.data[pixel + 3] = 255;
+    }
+  }
+  context.putImageData(image, 0, 0);
+
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('width', '0');
+  svg.setAttribute('height', '0');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.style.position = 'absolute';
+  svg.innerHTML = `
+    <filter id="${filterId}" x="0%" y="0%" width="100%" height="100%"
+      primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+      <feImage href="${map.toDataURL()}" x="0" y="0" width="1" height="1"
+        preserveAspectRatio="none" result="displacement" />
+      <feDisplacementMap in="SourceGraphic" in2="displacement" scale="0.5"
+        xChannelSelector="R" yChannelSelector="G" result="refracted" />
+      <feComposite in="refracted" in2="SourceGraphic" operator="arithmetic" k2="0.8" k3="0.2" />
+    </filter>
+  `;
+  document.body.appendChild(svg);
+  glass.style.backdropFilter = refraction;
+}
+
+function initGlassCursor(section) {
+  const glass = document.createElement('span');
+  glass.className = 'glass-cursor';
+  glass.setAttribute('aria-hidden', 'true');
+  glass.hidden = true;
+  section.appendChild(glass);
+  addGlassRefraction(glass);
+
+  function hideGlass() {
+    glass.hidden = true;
+  }
+
+  section.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse') {
+      hideGlass();
+      return;
+    }
+
+    const bounds = section.getBoundingClientRect();
+    const x = event.clientX - bounds.left;
+    const y = event.clientY - bounds.top;
+    glass.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+    glass.hidden = false;
+  });
+
+  section.addEventListener('pointerleave', hideGlass);
+  section.addEventListener('pointercancel', hideGlass);
+  window.addEventListener('blur', hideGlass);
+  window.addEventListener('scroll', hideGlass, { capture: true, passive: true });
+}
+
+initGlassCursor(document.getElementById('container-main'));
 
 
 
