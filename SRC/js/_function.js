@@ -23,7 +23,7 @@ var Stars = {
                 '#0A95DC'
               ],
 
-  radius: .65,
+  radius: 0.5,
 
   //  INIT
   init: function () {
