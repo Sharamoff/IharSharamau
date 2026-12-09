@@ -132,13 +132,102 @@
 
 
 
+.tile-project {
+  --project-info-width: 100px;
+
+  position: relative;
+  display: grid;
+  overflow: hidden;
+
+  > .project {
+    justify-content: flex-end;
+    padding: 0;
+  }
+
+  > .project img,
+  > .project-info {
+    transition-property: transform;
+    transition-duration: 0.3s;
+    transition-timing-function: ease-in;
+  }
+
+  > .project:hover img {
+    animation: none;
+  }
+
+  > .project-info {
+    position: absolute;
+    inset: 0 0 0 auto;
+    display: grid;
+    place-content: center;
+    width: var(--project-info-width);
+    transform: translateX(100%);
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+    background: $color-main;
+    color: $color-blue;
+    font: 30px/1 $font-family-big;
+    text-align: center;
+    text-transform: uppercase;
+    text-decoration: none;
+
+    &:focus-visible {
+      transform: translateX(0);
+      outline: 1px solid currentColor;
+      outline-offset: -4px;
+    }
+
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      > .project img,
+      > .project-info {
+        transition-timing-function: cubic-bezier(0.7, 0, 1, 0.35);
+      }
+
+      > .project img {
+        transform: translateX(calc(var(--project-info-width) / -1));
+      }
+
+      > .project-info {
+        transform: translateX(0);
+      }
+    }
+  }
+
+  @media (hover: none) {
+    > .project-info {
+      inset: auto 0 0 auto;
+      width: 52px;
+      min-height: 44px;
+      transform: none;
+      color: #426879;
+      font-size: 15px;
+    }
+
+    > .project {
+      padding-right: 52px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:hover > .project img,
+    &:hover > .project-info,
+    > .project img,
+    > .project-info {
+      transition: none;
+    }
+  }
+}
+
+
+
 #project__mobilographia--site {
   grid-area: project__mobilographia--site;
   background: #BBBBBB url("../img/lbk-mg.webp") left 50%;
   background-size: cover;
-  justify-content: flex-end;
-  padding: 0;
-  overflow: hidden;
   min-height: 120px;
 
   img {

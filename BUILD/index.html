@@ -123,10 +123,17 @@
 	<section id="container-projects">
 		<div class="content">
 
-			<a class="project fadeInUp" id="project__mobilographia--site" href="https://mg.sharamoff.com/" target="_blank" title="~mobilographia: 300 images created entirely on mobile devices">
-				<img src="img/l-mg.svg" alt="~mobilographia">
-				<div class="pr-title">AI-Assisted Photography Website</div>
-			</a>
+
+			<div class="tile-project fadeInUp" id="project__mobilographia--site">
+        <a class="project" href="https://mg.sharamoff.com/" target="_blank" title="~mobilographia: 300 images created entirely on mobile devices">
+          <img src="img/l-mg.svg" alt="~mobilographia">
+          <div class="pr-title">AI-Assisted Photography Website</div>
+        </a>
+				<button type="button" class="project-info" aria-haspopup="dialog" aria-controls="modal-info" data-project-info="mobilographia-info">
+					<span>Project<br>Info</span>
+				</button>
+			</div>
+
 
 			<a class="project fadeInUpBig" id="project__q35--3danimations" href="_q35/index.html" target="_blank" title="Q35 3D + Animation">
 				<img src="img/l-q35.svg" alt="Q35 3D + Animation">
@@ -200,7 +207,29 @@
 
 
 
+<dialog class="modal-info" id="modal-info" aria-labelledby="modal-info-title">
+	<div class="modal-info__layout">
+		<h2 id="modal-info-title" class="modal-info__title">Project Info</h2>
+		<div class="modal-info__body" tabindex="0" role="region" aria-label="Project description" autofocus></div>
+		<a class="modal-info__visit" rel="noopener" aria-label="Open project">
+			<span aria-hidden="true">→</span>
+		</a>
+	</div>
+</dialog>
+
+<template id="mobilographia-info">
+	<h3>~mobilographia</h3>
+	<p class="modal-info__type">AI-assisted photography website</p>
+	<p><strong>Brief.</strong> Turn a collection of 300 photographs created entirely on mobile devices into a gallery that invites people to explore the series.</p>
+	<p><strong>My role.</strong> I created and curated the images, designed the gallery interface, and built the front end with AI assistance.</p>
+</template>
+
+
+
+
+
 <script src="js/main.js"></script>
+
 
 
 

@@ -184,4 +184,48 @@ initGlassCursor(document.getElementById('container-main'));
 
 
 
+(function () {
+  var dialog = document.getElementById('modal-info');
+  if (!dialog) return;
+
+  var body = dialog.querySelector('.modal-info__body');
+  var visit = dialog.querySelector('.modal-info__visit');
+  var pressedBackdrop = false;
+
+  document.getElementById('container-projects').addEventListener('click', function (event) {
+    var trigger = event.target.closest('.project-info[data-project-info]');
+    if (!trigger || dialog.open) return;
+
+    var description = document.getElementById(trigger.dataset.projectInfo);
+    var project = trigger.closest('.tile-project').querySelector('.project[href]');
+    if (!description || !project) return;
+
+    body.replaceChildren(description.content.cloneNode(true));
+    visit.href = project.href;
+    visit.target = project.target;
+    visit.setAttribute('aria-label', project.target === '_blank' ? 'Open project (opens in a new tab)' : 'Open project');
+    dialog.showModal();
+    body.scrollTop = 0;
+  });
+
+  function isBackdrop(event) {
+    if (event.target !== dialog) return false;
+    var bounds = dialog.getBoundingClientRect();
+    return event.clientX < bounds.left || event.clientX >= bounds.right ||
+      event.clientY < bounds.top || event.clientY >= bounds.bottom;
+  }
+
+  dialog.addEventListener('pointerdown', function (event) {
+    pressedBackdrop = isBackdrop(event);
+  });
+
+  dialog.addEventListener('click', function (event) {
+    if (pressedBackdrop && isBackdrop(event)) dialog.close();
+    pressedBackdrop = false;
+  });
+
+  visit.addEventListener('click', function () {
+    dialog.close();
+  });
+}());
 
