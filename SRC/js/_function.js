@@ -197,7 +197,7 @@ initGlassCursor(document.getElementById('container-main'));
     if (!trigger || dialog.open) return;
 
     var description = document.getElementById(trigger.dataset.projectInfo);
-    var project = trigger.closest('.tile-project').querySelector('.project[href]');
+    var project = trigger.closest('.tile-project').querySelector('.project-link[href]');
     if (!description || !project) return;
 
     body.replaceChildren(description.content.cloneNode(true));

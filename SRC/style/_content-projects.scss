@@ -1,10 +1,20 @@
 #container-projects .content {
+  --project-hover-scale: 1.05;
+  --project-hover-duration: 100ms;
+  --project-hover-easing: ease-out;
+  --project-info-width: 100px;
+  --project-info-tip-width: 15px;
+  --project-info-tip-height: 30px;
+  --project-info-fill-opacity: 0.75;
+  --project-info-fill-duration: 220ms;
+  --tile-transition-duration: 0.3s;
+  --tile-transition-timing: ease-in;
+
   position: relative;
   z-index: $z-index-content;
   min-height: 100svh;
   display: grid;
   grid-template-columns: 1fr;
-  //grid-template-rows: 1.5fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 0.5fr;
   gap: 0;
   grid-template-areas:
     "project__mobilographia--site"
@@ -39,9 +49,57 @@
     overflow: auto;
   }
 
+  #project__mobilographia--site,
+  #project__q35--3danimations {
+    --project-link-rest-inset: 0px;
+  }
+
+  @media (hover: hover) {
+    .tile-project:hover {
+      --tile-transition-timing: cubic-bezier(0.7, 0, 1, 0.35);
+      --project-info-transform: translateX(0);
+    }
+
+    .tile-project:hover,
+    .tile-project:has(> .project-info:focus-visible) {
+      --project-link-width: calc(100% - var(--project-info-width));
+      --project-link-open-inset: 20px;
+    }
+
+    .project-info:hover {
+      --project-info-fill-opacity: 1;
+    }
+  }
+
+  @media (hover: none) {
+    --project-info-width: 52px;
+    --project-info-tip-width: 10px;
+    --project-info-tip-height: 20px;
+    --project-link-width: calc(100% - var(--project-info-width));
+    --project-link-open-inset: 15px;
+  }
+
+  @media (hover: none) and (orientation: landscape) {
+    height: auto;
+    min-height: 0;
+    grid-template-rows: none;
+    overflow: visible;
+
+    .tile-project {
+      min-height: 100px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    --project-hover-scale: 1;
+    --project-hover-duration: 0s;
+    --project-info-fill-duration: 0s;
+    --tile-transition-duration: 0s;
+  }
+
 }
 
-.project {
+.project-link {
   display: flex;
   position: relative;  
   justify-content: center;
@@ -66,7 +124,6 @@
     max-width: 180px;
     height: auto;
     max-height: 70px;
-    transition: 1s;
 
     @media (width >= $size-md) {
       max-width: 300px;
@@ -80,30 +137,127 @@
 
   }
 
-  &:hover {
+  @media (hover: hover) {
+    &:hover {
+      img {
+        opacity: 1 !important;
+      }
+
+      .pr-title {
+        opacity: 1 !important;
+      }
+    }
+  }
+
+}
+
+.tile-project {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+
+  > .project-link {
+    width: var(--project-link-width, 100%);
+    min-width: 0;
+    padding-inline: var(--project-link-open-inset, var(--project-link-rest-inset, 20px));
+    transition: width var(--tile-transition-duration) var(--tile-transition-timing),
+      padding-inline var(--tile-transition-duration) var(--tile-transition-timing);
 
     img {
-      animation-duration: 1s;
-      animation-fill-mode: both;
-      backface-visibility: visible;
-      animation-name: headShake;
-      opacity: 1 !important;
+      min-width: 0;
+      object-fit: contain;
     }
 
-    .pr-title {
-      opacity: 1 !important;
+    @media (hover: none) {
+      .pr-title {
+        right: 4px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+
+  }
+
+  > .project-info {
+    position: absolute;
+    inset: 0 0 0 auto;
+    display: grid;
+    place-content: center;
+    isolation: isolate;
+    width: var(--project-info-width);
+    transform: var(--project-info-transform, translateX(calc(100% + var(--project-info-tip-width) + 15px)));
+    transition: transform var(--tile-transition-duration) var(--tile-transition-timing);
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+    background: transparent;
+    color: $color-bk-main;
+    font: 30px/1 $font-family-big;
+    text-align: center;
+    text-transform: uppercase;
+    text-decoration: none;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 0 calc(-1 * var(--project-info-tip-width));
+      background:
+        linear-gradient(currentColor, currentColor)
+          right / calc(100% - var(--project-info-tip-width)) 100% no-repeat,
+        conic-gradient(from 45deg at left center, currentColor 0deg 90deg, transparent 90deg)
+          left center / var(--project-info-tip-width) var(--project-info-tip-height) no-repeat;
+      pointer-events: none;
+    }
+
+    &::before {
+      color: #000;
+      filter: url(#project-info-shadow);
+      clip-path: inset(0 0 0 -15px);
+    }
+
+    &::after {
+      color: $color-main;
+      opacity: var(--project-info-fill-opacity);
+      transition: opacity var(--project-info-fill-duration) ease-in-out;
+    }
+
+    > span {
+      transition: scale var(--project-hover-duration) var(--project-hover-easing),
+        color var(--project-hover-duration) var(--project-hover-easing);
+    }
+
+    @media (hover: hover) {
+      &:hover > span {
+        scale: var(--project-hover-scale);
+        color: $color-blue;
+      }
+    }
+
+    &:focus-visible {
+      transform: translateX(0);
+      outline: 1px solid currentColor;
+      outline-offset: -4px;
+    }
+
+    @media (hover: none) {
+      transform: none;
+      color: $color-bk-main;
+      font-size: 15px;
     }
 
   }
 
 }
 
+
 .projectadd {
   grid-area: projectadd;
   display: flex;
   flex-wrap: nowrap;
 
-  .project {
+  .project-link {
     flex: 1 1 25%;
     min-height: 50px;
 
@@ -131,104 +285,16 @@
 }
 
 
-
-.tile-project {
-  --project-info-width: 100px;
-
-  position: relative;
-  display: grid;
-  overflow: hidden;
-
-  > .project {
-    justify-content: flex-end;
-    padding: 0;
-  }
-
-  > .project img,
-  > .project-info {
-    transition-property: transform;
-    transition-duration: 0.3s;
-    transition-timing-function: ease-in;
-  }
-
-  > .project:hover img {
-    animation: none;
-  }
-
-  > .project-info {
-    position: absolute;
-    inset: 0 0 0 auto;
-    display: grid;
-    place-content: center;
-    width: var(--project-info-width);
-    transform: translateX(100%);
-    padding: 0;
-    border: 0;
-    cursor: pointer;
-    background: $color-main;
-    color: $color-blue;
-    font: 30px/1 $font-family-big;
-    text-align: center;
-    text-transform: uppercase;
-    text-decoration: none;
-
-    &:focus-visible {
-      transform: translateX(0);
-      outline: 1px solid currentColor;
-      outline-offset: -4px;
-    }
-
-  }
-
-  @media (hover: hover) {
-    &:hover {
-      > .project img,
-      > .project-info {
-        transition-timing-function: cubic-bezier(0.7, 0, 1, 0.35);
-      }
-
-      > .project img {
-        transform: translateX(calc(var(--project-info-width) / -1));
-      }
-
-      > .project-info {
-        transform: translateX(0);
-      }
-    }
-  }
-
-  @media (hover: none) {
-    > .project-info {
-      inset: auto 0 0 auto;
-      width: 52px;
-      min-height: 44px;
-      transform: none;
-      color: #426879;
-      font-size: 15px;
-    }
-
-    > .project {
-      padding-right: 52px;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    &:hover > .project img,
-    &:hover > .project-info,
-    > .project img,
-    > .project-info {
-      transition: none;
-    }
-  }
-}
-
-
-
 #project__mobilographia--site {
   grid-area: project__mobilographia--site;
   background: #BBBBBB url("../img/lbk-mg.webp") left 50%;
   background-size: cover;
   min-height: 120px;
+
+  > .project-link {
+    justify-content: flex-end;
+    padding-block: 0;
+  }
 
   img {
     max-width: 220px;
@@ -255,11 +321,11 @@
   grid-area: project__q35--3danimations;
   background: #515151 url("../img/lbk-q35.webp") left 50%;
   background-size: cover;
-  justify-content: center;
-  align-content: center;
-  padding: 0;
-  overflow: hidden;
   min-height: 120px;
+
+  > .project-link {
+    padding-block: 0;
+  }
 
   img {
     opacity: 0.5;
@@ -304,12 +370,7 @@
 
 #project__mechanization--site {
   grid-area: project__mechanization--site;
-  background: #000000 url("../img/lbk-mechanization1.png") 50% -40% repeat-x;
-
-  @media (width >= $size-sm) {
-    background-position: 50% 0;
-  }
-
+  background: #000000 url("../img/lbk-mechanization1.png") 50% 50% repeat-x;
 }
 
 #project__alpenclub--layout {
@@ -330,12 +391,7 @@
 
 #project__mechanization--mobapp {
   grid-area: project__mechanization--mobapp;
-  background: #1B1C1E url("../img/lbk-mechanization2.png") 50% -40% repeat-x;
-
-  @media (width >= $size-sm) {
-    background-position: 50% 0;
-  }
-
+  background: #1B1C1E url("../img/lbk-mechanization2.png") 50% 50% repeat-x;
 }
 
 #project__tursvodka--site {
