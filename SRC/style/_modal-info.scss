@@ -3,8 +3,13 @@ html:has(.modal-info[open]) {
 }
 
 .modal-info {
-  width: min(600px, calc(100% - 32px));
-  height: min(480px, calc(100dvh - 32px));
+  --modal-info-logo-size: 60px;
+  --modal-info-project-size: 40px;
+  --modal-info-subtitle-size: 16px;
+  --modal-info-content-gap: 30px;
+
+  width: min(620px, 100%);
+  height: min(460px, 100%);
   max-width: none;
   max-height: none;
   margin: auto;
@@ -12,8 +17,8 @@ html:has(.modal-info[open]) {
   overflow: hidden;
   color: $color-main;
   background: rgba(#000, 0.75);
-  border: 1px solid rgba($color-main, 0.05);
-  backdrop-filter: blur(16px);
+  border: 10px solid rgba(255,255,255, 0.05);
+  backdrop-filter: blur(10px);
 
   &[open] {
     animation: modal-info-fade-in-down 380ms ease-out both;
@@ -44,65 +49,109 @@ html:has(.modal-info[open]) {
 
 .modal-info__layout {
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  gap: clamp(10px, 3dvh, 24px);
+  grid-template-rows: 40px minmax(0, 1fr) auto;
   height: 100%;
-  padding: 20px clamp(16px, 5vw, 40px);
+  padding: 20px clamp(16px, 7vw, 40px);
 }
 
 .modal-info__title {
   margin: 0;
-  font: 400 clamp(36px, 10vw, 60px)/0.9 $font-family-big;
+  color: $color-blue;
+  font: 400 40px/1 $font-family-big;
   letter-spacing: -0.03em;
   text-align: center;
   text-transform: uppercase;
+
+  span {
+    color: $color-yellow;
+    letter-spacing: inherit;
+  }
 }
 
 .modal-info__body {
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior-y: contain;
-  scrollbar-gutter: stable;
   scrollbar-width: thin;
   scrollbar-color: $color-blue rgba($color-main, 0.12);
-  padding: 4px 12px 4px 0;
+  margin-block: var(--modal-info-content-gap) 12px;
+  color: $color-main;
   font-size: 16px;
-  line-height: 1.55;
+  font-weight: 400;
+  line-height: 1.375;
+  overflow-wrap: anywhere;
 
-  h3 {
-    margin: 0;
-    color: $color-blue;
-    font-size: 22px;
-    line-height: 1.2;
+  > p {
+    margin: 1em 0 0;
   }
 
-  p {
-    margin: 0.75em 0 0;
-  }
-
-  .modal-info__type {
-    margin-top: 0.25em;
-    color: $color-blue;
+  > p > strong {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 
-.modal-info__visit {
+.modal-info__project {
   display: grid;
-  place-items: center;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 15px;
+  margin-block-end: clamp(18px, 5dvh, 20px);
+
+  h3 {
+    margin: 0;
+    font-size: var(--modal-info-project-size);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+}
+
+.modal-info__logo {
+  display: block;
+  width: var(--modal-info-logo-size);
+  height: var(--modal-info-logo-size);
+  object-fit: contain;
+  margin-top: 2px;
+}
+
+.modal-info__type {
+  margin: 3px 0 0 3px;
+  color: #95918f;
+  font-size: var(--modal-info-subtitle-size);
+  font-weight: 400;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.modal-info__visit {
+  display: block;
+  position: relative;
   justify-self: center;
   width: 80px;
   height: 80px;
-  border: 1px solid rgba($color-main, 0.05);
   border-radius: 50%;
   background: rgba($color-main, 0.15);
-  color: $color-blue;
-  font: 32px/1 $font-family;
-  text-decoration: none;
   cursor: pointer;
 
-  &:hover {
-    background: rgba($color-main, 0.25);
-    color: $color-main;
+  img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    transform: translate(-50%, -50%);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    transition: scale 180ms ease-out;
+
+    &:hover {
+      scale: 1.05;
+    }
   }
 }
 
@@ -115,13 +164,28 @@ html:has(.modal-info[open]) {
   outline-offset: -3px;
 }
 
-@media (height <= 360px) {
-  .modal-info__layout {
-    padding-block: 12px;
+@media (width < $size-sm), (hover: none) and (orientation: landscape) {
+  .modal-info {
+    --modal-info-logo-size: 50px;
+    --modal-info-project-size: 30px;
+    --modal-info-subtitle-size: 14px;
+    --modal-info-content-gap: 24px;
+    --modal-info-close-on-content-tap: 1;
+    height: 100svh;
   }
 
-  .modal-info__visit {
-    width: 52px;
-    height: 52px;
+  .modal-info__logo {
+    align-self: start;
+    margin-top: 0;
+  }
+}
+
+@media (height <= 360px) {
+  .modal-info {
+    --modal-info-content-gap: 12px;
+  }
+
+  .modal-info__layout {
+    padding-block: 12px;
   }
 }

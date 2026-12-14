@@ -191,6 +191,7 @@ initGlassCursor(document.getElementById('container-main'));
   var body = dialog.querySelector('.modal-info__body');
   var visit = dialog.querySelector('.modal-info__visit');
   var pressedBackdrop = false;
+  var closeAnimation = null;
 
   document.getElementById('container-projects').addEventListener('click', function (event) {
     var trigger = event.target.closest('.project-info[data-project-info]');
@@ -215,17 +216,46 @@ initGlassCursor(document.getElementById('container-main'));
       event.clientY < bounds.top || event.clientY >= bounds.bottom;
   }
 
+  function closeDialog() {
+    if (!dialog.open || closeAnimation) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      dialog.close();
+      return;
+    }
+
+    closeAnimation = dialog.animate(
+      { opacity: [getComputedStyle(dialog).opacity, 0] },
+      { duration: 500, easing: 'ease-out', fill: 'forwards' }
+    );
+    closeAnimation.onfinish = function () {
+      dialog.close();
+      closeAnimation.cancel();
+      closeAnimation = null;
+    };
+  }
+
   dialog.addEventListener('pointerdown', function (event) {
     pressedBackdrop = isBackdrop(event);
   });
 
   dialog.addEventListener('click', function (event) {
-    if (pressedBackdrop && isBackdrop(event)) dialog.close();
+    var clickedBackdrop = isBackdrop(event);
+    var clickedVisit = visit.contains(event.target);
+    var closeOnContentTap = getComputedStyle(dialog).getPropertyValue('--modal-info-close-on-content-tap').trim() === '1';
+
+    if ((pressedBackdrop && clickedBackdrop) ||
+        (closeOnContentTap && !clickedBackdrop && !clickedVisit) ||
+        (!closeOnContentTap && clickedVisit)) {
+      closeDialog();
+    }
+
     pressedBackdrop = false;
   });
 
-  visit.addEventListener('click', function () {
-    dialog.close();
+  dialog.addEventListener('cancel', function (event) {
+    event.preventDefault();
+    closeDialog();
   });
 }());
 

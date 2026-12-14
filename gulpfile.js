@@ -43,6 +43,8 @@ const config = {
 	logPrefix: "Sharamoff"
 };
 
+const seoFiles = ['SRC/robots.txt', 'SRC/sitemap.xml', 'SRC/.htaccess'];
+
 gulp.task('html:build', () => {
 	return gulp.src(path.src.html)
 		.pipe(rigger())
@@ -77,16 +79,23 @@ gulp.task('image:build', () => {
 		.pipe(browserSync.stream())
 });
 
+gulp.task('seo:build', () => {
+	return gulp.src(seoFiles)
+		.pipe(gulp.dest(path.build.html))
+});
+
 gulp.task('build', gulp.parallel(
 		'html:build',
 		'js:build',
 		'style:build',
-		'image:build'
+		'image:build',
+		'seo:build'
 	)
 );
 
 
 gulp.task('watch', () => {
+	gulp.watch(seoFiles, gulp.series('seo:build'));
 	gulp.watch(path.watch.html,  gulp.series('html:build'));
 	gulp.watch(path.watch.js,    gulp.series('js:build'));
 	gulp.watch(path.watch.style, gulp.series('style:build'));
