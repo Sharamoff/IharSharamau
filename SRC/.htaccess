@@ -1,0 +1,13 @@
+RewriteEngine On
+
+# Redirect direct requests for the root index, including on the bare host.
+RewriteCond %{HTTP_HOST} ^(?:www\.)?sharamoff\.com(?::[0-9]+)?$ [NC]
+RewriteCond %{THE_REQUEST} \s/index\.html(?:[?\s])
+RewriteRule ^index\.html$ https://www.sharamoff.com/ [R=301,L]
+
+# Canonicalize protocol and host while preserving the original path and query.
+RewriteCond %{HTTP_HOST} ^(?:www\.)?sharamoff\.com(?::[0-9]+)?$ [NC]
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^sharamoff\.com(?::[0-9]+)?$ [NC]
+RewriteCond %{THE_REQUEST} \s(/[^?\s]*)
+RewriteRule ^ https://www.sharamoff.com%1 [R=301,L,NE]
